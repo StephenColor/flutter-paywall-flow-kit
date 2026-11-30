@@ -1,3 +1,5 @@
+**English** | [简体中文](README_ZH.md)
+
 # PaywallFlow Kit for Flutter ⚡
 
 **Six paywall and trial-funnel templates on one controller: animated plan
@@ -83,4 +85,5 @@ Flutter 3.22+ (tested on 3.50) · Dart 3 · no third-party packages.
 ## Licence
 
 Commercial, one licence per developer: unlimited apps, closed-source
-modifications. No resale or redistribution of the source.
+modifications. No resale or redistribution of the source. Full terms in
+[`LICENSE-COMMERCIAL.md`](LICENSE-COMMERCIAL.md).
