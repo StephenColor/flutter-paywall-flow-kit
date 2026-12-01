@@ -2,9 +2,9 @@
 
 # PaywallFlow Kit for Flutter ⚡
 
-**Six paywall and trial-funnel templates on one controller: animated plan
-switching, exact savings maths, restore and legal footer — with zero third-party
-dependencies.**
+**Six paywall and trial-funnel templates on one controller: store-localised
+prices, an honest loading state, animated plan switching, exact savings maths,
+restore and legal footer — with zero third-party dependencies.**
 
 [![PaywallFlow screens](showcase/screens-overview.png)](https://stephencolor.gumroad.com/l/flutter-paywall-flow-kit)
 
@@ -18,11 +18,12 @@ dependencies.**
 ## What it is
 
 Most paywalls fail for boring reasons. The price on screen is formatted from a
-float and disagrees with the receipt. "Save 40%" was typed by hand three price
-changes ago. The monthly/yearly switch resets when the sheet closes. At 2× text
-the buy button is clipped off the bottom.
+float and disagrees with the receipt, or it is re-formatted from your own number
+while the store sells a different regional price. "Save 40%" was typed by hand
+three price changes ago. The monthly/yearly switch resets when the sheet closes.
+At large text the buy button is clipped off the bottom.
 
-PaywallFlow is six templates built around those four failures, sharing one
+PaywallFlow is six templates built around those failures, sharing one
 `ChangeNotifier` controller so selection, purchase state and restore state
 survive a template swap, a dismissed sheet and an onboarding step.
 
@@ -34,6 +35,34 @@ survive a template swap, a dismissed sheet and an onboarding step.
 | `MinimalProductPaywall` | One price, one promise, one button. |
 | `RetentionOfferSheet` | The cancel-flow save offer: one concrete discount, "keep my plan" above, "continue cancelling" below. |
 | `OnboardingPaywallFlow` | Two value slides and a progress bar, ending on the offer. |
+
+## New in v1.1 (December 2026)
+
+Three gaps developers reported after the 1.0 launch, closed without adding a
+dependency:
+
+**Store prices, drawn as the store wrote them.** StoreKit's `displayPrice` and
+Play Billing's `formattedPrice` go into `PaywallProduct.priceString` and are
+drawn verbatim — `29,99 €`, `₹2,499`, `1 299 kr`. `Money` stays behind the
+arithmetic and the fallback. The per-month equivalent and the saving badge only
+appear while the store string agrees with that `Money` (digits and currency are
+compared): if a regional price disagrees, the derived labels disappear instead
+of contradicting the price on screen.
+
+**While the store is still loading.** `PaywallController.loading(onLoadProducts:
+...)` starts empty, and every template draws a static skeleton with no price, no
+saving badge and a disabled button until the products arrive; a failed call
+shows the reason and a retry that actually calls the store again. Already have
+products? `setProducts(list)`. The 1.0 constructors behave exactly as before.
+
+**Accessibility past 2×.** All six templates are widget-tested at 3.0× text on a
+360 dp screen and again at 320 dp. The two real overflows that found are fixed:
+saving chips shrink instead of pushing the period label out of its row, and the
+discounted-price row wraps when a long localised price and a badge share a line.
+
+Full notes in [`CHANGELOG.md`](CHANGELOG.md).
+
+![Loading state](showcase/screen-10-loading.png)
 
 ## Money is exact
 
@@ -67,11 +96,15 @@ while a purchase is in flight so the receipt is never ambiguous.
 
 ## Verified
 
-- **108 tests** (`flutter test`) — money formatting for zero-decimal currencies,
-  half-up rounding, savings against the monthly baseline, double taps, restore
-  empty/success/failure, async completion after `dispose`, every template in
-  both palettes, and 320 dp at 2× text with no overflow.
+- **171 tests** (`flutter test`) — money formatting for zero-decimal currencies,
+  half-up rounding, savings against the monthly baseline, store prices that
+  agree and disagree with `Money`, the loading → ready → failed → retry cycle,
+  double taps, restore empty/success/failure, async completion after `dispose`,
+  every template in both palettes, and 320 dp / 360 dp at 2× and 3× text with no
+  overflow.
 - `flutter analyze`: **0 issues** on Flutter 3.50 / Dart 3.14.
+- The packaged zip was re-extracted into a clean directory and passed the same
+  analyze and test run.
 - No packages beyond the Flutter SDK.
 - The demo app runs offline with a simulated store — no key, no network, no IAP
   sandbox.

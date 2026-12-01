@@ -2,9 +2,9 @@
 
 [English](README.md) | **简体中文**
 
-**六套付费墙与试用转化模板，共用一个控制器**：方案切换有动画、折扣金额算得准、恢复购买与法务页脚齐备 —— **零第三方依赖**。
+**六套付费墙与试用转化模板，共用一个控制器**：商店本地化价格原样显示、加载态不再编价格、方案切换有动画、折扣金额算得准、恢复购买与法务页脚齐备 —— **零第三方依赖**。
 
-> 本仓库是产品展示页 —— 只放说明文档、商业许可和截图，**不含任何源代码**。完整 Flutter 源码（`flutter_paywall_flow_kit` 1.0.0，`lib/` 下 26 个 Dart 文件、6,210 行）作为付费套件出售。
+> 本仓库是产品展示页 —— 只放说明文档、商业许可和截图，**不含任何源代码**。完整 Flutter 源码（`flutter_paywall_flow_kit` 1.1.0，`lib/` 下 27 个 Dart 文件、约 6,900 行）作为付费套件出售。
 
 | 渠道 | 价格 | 商品页 |
 | --- | --- | --- |
@@ -18,12 +18,27 @@
 
 付费墙失败的原因往往很无聊，但每一个都直接影响收入：
 
-- 屏幕上的价格是浮点数格式化出来的，和用户收到的收据对不上；
+- 屏幕上的价格是浮点数格式化出来的，和用户收到的收据对不上 —— 或者商店实际卖的是当地的区域价格，你手里的数字根本不是那个价；
 - “立省 40%” 是三次改价之前手打上去的，价格早就变了；
 - 月付 / 年付切换在弹窗关闭后自己重置了；
-- 系统字号放大到 2 倍，“立即购买”被挤到屏幕外面看不见了。
+- 商品还在向商店请求，页面先画了一个价格和“立省 50%”，等真价格回来又跳一下；
+- 系统字号放大，购买按钮被挤到屏幕外面看不见了。
 
-PaywallFlow 就是围绕这四类事故做的六套模板。它们共享同一个 `ChangeNotifier` 控制器，所以选中项、购买中、恢复中这些状态，在**换模板、关弹窗、走完引导页**之后都还在。
+PaywallFlow 就是围绕这几类事故做的六套模板。它们共享同一个 `ChangeNotifier` 控制器，所以选中项、购买中、恢复中这些状态，在**换模板、关弹窗、走完引导页**之后都还在。
+
+## v1.1 新增（2026 年 12 月）
+
+三条都来自 1.0 上线后开发者的真实反馈，没有为此增加任何依赖：
+
+**商店价格按原样显示。** 把 StoreKit 的 `displayPrice`、Play Billing 的 `formattedPrice` 传进 `PaywallProduct.priceString`，页面就原样画 `29,99 €`、`₹2,499`、`1 299 kr`。`Money` 继续负责算术，也是没有商店字符串时的回退。折合月价与优惠角标只在商店字符串与 `Money` 对得上（比对数字与币种）时才出现：如果区域价格对不上，派生标签自动消失，而不是在屏幕上和真实价格打架。
+
+**还没拿到商品时的加载态。** `PaywallController.loading(onLoadProducts: ...)` 起手为空，六套模板统一画静态骨架屏：没有价格、没有优惠角标、按钮禁用；请求失败会显示原因，并且“重试”真的会再去问一次商店。商品已经在手上？直接 `setProducts(newList)`。1.0 的构造方式与行为完全不变。
+
+**字号超过 2 倍的场景。** 六套模板现在都在 **360dp + 3.0 倍字号**（以及 320dp + 3.0 倍）下跑 widget 测试，并修掉了测试找出的两处真实溢出：优惠标签改为等比缩小而不是把方案名挤出所在行；折扣价那一行改为换行而不是撑破卡片。
+
+完整记录见 [`CHANGELOG.md`](CHANGELOG.md)。
+
+![加载态](showcase/screen-10-loading.png)
 
 ## 六套模板
 
@@ -68,17 +83,19 @@ import 'package:flutter_paywall_flow_kit/paywall_flow_kit.dart';
 final PaywallController controller = PaywallController(
   products: <PaywallProduct>[
     PaywallProduct(
-      id: 'yearly',
+      id: product.id,
       name: '年付',
-      price: const Money(2999),          // $29.99，整数分
+      price: const Money(2999),               // 用于算术：$29.99，整数分
+      priceString: product.displayPrice,      // 画在屏幕上：'$29.99' / '29,99 €'
       period: BillingPeriod.year,
       trialDays: 7,
       highlighted: true,
     ),
     PaywallProduct(
-      id: 'monthly',
+      id: monthly.id,
       name: '月付',
       price: const Money(499),
+      priceString: monthly.displayPrice,
       period: BillingPeriod.month,
     ),
   ],
@@ -90,12 +107,24 @@ final PaywallController controller = PaywallController(
 TrialTimelinePaywall(controller: controller);
 ```
 
+商品还在请求中时，换成加载态起手：
+
+```dart
+final PaywallController controller = PaywallController.loading(
+  onLoadProducts: () async => myStore.fetchPaywallProducts(),
+  onPurchase: (PaywallProduct product) => myStore.buy(product.id),
+);
+
+unawaited(controller.loadProducts());   // 拿到后自动切成真实价格
+```
+
 想一次看全六套模板和它们共用的零件，用 `PaywallGalleryScreen` 即可 —— 演示 App 里就是它。
 
 ## 质量基线与实测数据
 
-- **108 项测试**（`flutter test`，12 个测试文件）全部通过，覆盖：零位小数币种的金额格式化、半进位舍入、相对月付的省钱比例、连点两次、恢复购买的空白 / 成功 / 失败三种结果、`dispose` 之后才完成的异步回调、六套模板在明暗两种主题下的渲染，以及全部模板在 **320 dp 宽 + 2 倍字号下无溢出**
+- **171 项测试**（`flutter test`，16 个测试文件）全部通过，覆盖：零位小数币种的金额格式化、半进位舍入、相对月付的省钱比例、与 `Money` 一致/不一致的商店价格、加载 → 就绪 → 失败 → 重试全过程、连点两次、恢复购买的空白 / 成功 / 失败三种结果、`dispose` 之后才完成的异步回调、六套模板在明暗两种主题下的渲染，以及 **320dp + 2 倍字号、360dp + 3 倍字号、320dp + 3 倍字号** 下全部模板零溢出
 - `flutter analyze`：**0 issues**（Flutter 3.50.0 / Dart 3.14.0）
+- 打包好的 ZIP 解压到干净目录后，重新跑过同样的 analyze 与 test
 - 除 Flutter SDK 外**没有任何依赖**
 - 演示 App 带一个模拟商店，离线可跑 —— 不需要 Key、不需要网络、不需要 IAP 沙盒
 - 上面的截图全部由 Flutter 自己的光栅化器从真实组件渲染，不是图片编辑器里拼的
@@ -111,13 +140,16 @@ Flutter 3.22+（实测 3.50）· Dart 3 · 无第三方包。
 ## 常见问题
 
 **用了它还要接 IAP 插件吗？**
-要，但只接在你自己那一侧。套件负责界面、价格计算和购买状态机；真正的扣款由你在 `onPurchase` 里调用 StoreKit / Play Billing / RevenueCat 完成。
+要，但只接在你自己那一侧。套件负责界面、价格计算和购买状态机；真正的扣款由你在 Purchase 回调里调用 StoreKit / Play Billing / RevenueCat 完成。
 
-**价格能用我后台返回的字符串吗？**
-建议传整数最小单位。字符串价格没法可靠地算折合月价和优惠比例，而这两个数字恰恰是付费墙最容易被用户抓错的地方。
+**价格能用商店返回的字符串吗？**
+能。把 `displayPrice` / `formattedPrice` 交给 `priceString`，页面原样显示，区域价格、逗号小数点、货币符号都不会被改写。同时保留 `Money` 给算术用；当两者数字或币种对不上时，折合月价和优惠角标会自动隐藏，不会给出互相矛盾的两个数字。
+
+**商品还没拿到时页面长什么样？**
+骨架屏：没有价格、没有角标、按钮禁用。用 `PaywallController.loading(onLoadProducts: ...)` 起手即可，商品到了自动切换，失败还能重试。
 
 **支持本地化吗？**
-界面文案集中在 `PaywallStrings` 里，替换成你自己的语言即可，不必改模板。
+界面文案集中在 `PaywallStrings` 里，替换成你自己的语言即可，不必改模板；价格文本会自动跟随商店字符串。
 
 ## 链接
 
