@@ -21,18 +21,25 @@ not from a wish list. Three gaps, closed without adding a dependency.
   take the already-formatted price, so every label — the footer, the trial
   line, the timeline's "is charged on this day" — repeats what the store said.
   The `Money` overloads still exist and read exactly as before.
-- `PaywallPricing.storePriceMatchesMoney` compares a store string with the
-  `Money` behind it (digits, allowing a store that leaves out minor units, plus
-  the currency symbol or code). When they disagree, `monthlyEquivalent`,
-  `savingsPercent` and `discountPercent` return `null` and their widgets hide:
-  no "≈ $2.50/mo" and no "Save 50%" built from a number the buyer cannot see.
-  Products without a `priceString` are unaffected — v1.0 behaviour is unchanged.
+- `PaywallPricing.storePriceMatchesMoney` reads the amount back out of the
+  store string — the last separator counts as a decimal point only when it is
+  followed by exactly the currency's decimal digits, so `$29.99`, `29,99 €`,
+  `₹2,499`, `1.299 €` and `12 999,00 kr` all parse — compares it with the
+  `Money` in minor units, and requires the string to name the currency. `$1,299`
+  therefore never passes for `$12.99`. `storeOriginalMatchesMoney` does the same
+  for `originalPriceString` against `originalPrice`.
+- When they disagree, `monthlyEquivalent`, `savingsPercent` and
+  `discountPercent` return `null` and their widgets hide: no "≈ $2.50/mo" and no
+  "Save 50%" built from a number the buyer cannot see. Products without a
+  `priceString` are unaffected — v1.0 behaviour is unchanged.
 
 ### An explicit loading state
 
 - `PaywallController.loading(onLoadProducts: ...)` starts empty while the store
   is being asked; `loadProducts()` installs what the store returns, and
-  `setProducts()` installs a list the app fetched itself.
+  `setProducts()` installs a list the app fetched itself. A refresh that fails
+  while products are already on screen keeps them and exposes
+  `productsError` instead of blanking the paywall.
 - `PaywallProductsState` (`loading` / `ready` / `failed`), `isLoading`,
   `productsFailed`, `productsError`, `canRetryProducts`, `hasProducts`,
   `selectedOrNull`. `selected` throws a descriptive `StateError` instead of a
@@ -59,7 +66,7 @@ not from a wish list. Three gaps, closed without adding a dependency.
 - The demo gallery gains a **Store loading** tile that opens a paywall through
   the real loading state, and its footer reads `1.1.0`.
 - New screenshot: `screenshots/screen-10-loading.png`.
-- `flutter analyze`: no issues. `flutter test`: **171 tests** (108 at v1.0, 63
+- `flutter analyze`: no issues. `flutter test`: **177 tests** (108 at v1.0, 69
   new), re-run from the packaged zip in a clean directory.
 
 ## 1.0.0 — 2026-11-30

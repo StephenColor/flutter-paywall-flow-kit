@@ -45,9 +45,10 @@ dependency:
 Play Billing's `formattedPrice` go into `PaywallProduct.priceString` and are
 drawn verbatim — `29,99 €`, `₹2,499`, `1 299 kr`. `Money` stays behind the
 arithmetic and the fallback. The per-month equivalent and the saving badge only
-appear while the store string agrees with that `Money` (digits and currency are
-compared): if a regional price disagrees, the derived labels disappear instead
-of contradicting the price on screen.
+appear while the store string agrees with that `Money` (the amount is read back
+out of the string and compared in minor units, currency included): if a regional
+price disagrees — `$1,299` against a `Money` of `$12.99`, say — the derived
+labels disappear instead of contradicting the price on screen.
 
 **While the store is still loading.** `PaywallController.loading(onLoadProducts:
 ...)` starts empty, and every template draws a static skeleton with no price, no
@@ -96,7 +97,7 @@ while a purchase is in flight so the receipt is never ambiguous.
 
 ## Verified
 
-- **171 tests** (`flutter test`) — money formatting for zero-decimal currencies,
+- **177 tests** (`flutter test`) — money formatting for zero-decimal currencies,
   half-up rounding, savings against the monthly baseline, store prices that
   agree and disagree with `Money`, the loading → ready → failed → retry cycle,
   double taps, restore empty/success/failure, async completion after `dispose`,
