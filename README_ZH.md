@@ -1,5 +1,9 @@
 # PaywallFlow Kit for Flutter ⚡
 
+> ### 🎮 [在线交互试玩 →](https://stephencolor.github.io/flutter-ai-starter-kit/)
+>
+> 这一系列套件的可点击 HTML 演示：流式 Markdown 对话、一次完整语音回合、一块看板，十款套件一页看完。不用安装、不用注册。
+
 [English](README.md) | **简体中文**
 
 **六套付费墙与试用转化模板，共用一个控制器**：商店本地化价格原样显示、加载态不再编价格、方案切换有动画、折扣金额算得准、恢复购买与法务页脚齐备 —— **零第三方依赖**。

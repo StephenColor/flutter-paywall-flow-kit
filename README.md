@@ -2,6 +2,10 @@
 
 # PaywallFlow Kit for Flutter ⚡
 
+> ### 🎮 [Try the interactive live demo →](https://stephencolor.github.io/flutter-ai-starter-kit/)
+>
+> A clickable HTML demo of the kits in this series — streamed markdown chat, a full voice turn and a kanban board — and all ten kits in one place. No install, no signup.
+
 **Six paywall and trial-funnel templates on one controller: store-localised
 prices, an honest loading state, animated plan switching, exact savings maths,
 restore and legal footer — with zero third-party dependencies.**
