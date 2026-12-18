@@ -8,13 +8,12 @@
 
 **六套付费墙与试用转化模板，共用一个控制器**：商店本地化价格原样显示、加载态不再编价格、方案切换有动画、折扣金额算得准、恢复购买与法务页脚齐备 —— **零第三方依赖**。
 
-> 本仓库是产品展示页 —— 只放说明文档、商业许可和截图，**不含任何源代码**。完整 Flutter 源码（`flutter_paywall_flow_kit` 1.1.0，`lib/` 下 27 个 Dart 文件、约 6,900 行）作为付费套件出售。
+> 本仓库是产品展示页 —— 只放说明文档、商业许可和截图，**不含任何源代码**。完整 Flutter 源码（`flutter_paywall_flow_kit` 1.1.1，`lib/` 下 27 个 Dart 文件、约 6,900 行）作为付费套件出售。
 
 | 渠道 | 价格 | 商品页 |
 | --- | --- | --- |
-| **Gumroad**（一次买断，含源码 ZIP） | **$2.90** | [stephencolor.gumroad.com/l/flutter-paywall-flow-kit](https://stephencolor.gumroad.com/l/flutter-paywall-flow-kit) |
-
-（当前仅 Gumroad 在售；上架 Codester 后会在这里补上链接。）
+| **Gumroad**（一次买断，含源码 ZIP） | **$1.90** | [stephencolor.gumroad.com/l/flutter-paywall-flow-kit](https://stephencolor.gumroad.com/l/flutter-paywall-flow-kit) |
+| **Codester**（源码市场，含商业授权） | **$15** | [codester.com/items/77816](https://www.codester.com/items/77816/paywallflow-kit-for-flutter-6-paywall-templates) |
 
 [![PaywallFlow 全部界面](showcase/screens-overview.png)](https://stephencolor.gumroad.com/l/flutter-paywall-flow-kit)
 
@@ -126,7 +125,7 @@ unawaited(controller.loadProducts());   // 拿到后自动切成真实价格
 
 ## 质量基线与实测数据
 
-- **177 项测试**（`flutter test`，16 个测试文件）全部通过，覆盖：零位小数币种的金额格式化、半进位舍入、相对月付的省钱比例、与 `Money` 一致/不一致的商店价格、加载 → 就绪 → 失败 → 重试全过程、连点两次、恢复购买的空白 / 成功 / 失败三种结果、`dispose` 之后才完成的异步回调、六套模板在明暗两种主题下的渲染，以及 **320dp + 2 倍字号、360dp + 3 倍字号、320dp + 3 倍字号** 下全部模板零溢出
+- **178 项测试**（`flutter test`，16 个测试文件）全部通过，覆盖：零位小数币种的金额格式化、半进位舍入、相对月付的省钱比例、与 `Money` 一致/不一致的商店价格、加载 → 就绪 → 失败 → 重试全过程、连点两次、恢复购买的空白 / 成功 / 失败三种结果、`dispose` 之后才完成的异步回调、六套模板在明暗两种主题下的渲染，以及 **320dp + 2 倍字号、360dp + 3 倍字号、320dp + 3 倍字号、320dp + 1.8 倍字号**（安卓系统字号上限，此时整页滚动、购买按钮与恢复购买一起移动）下全部模板零溢出
 - `flutter analyze`：**0 issues**（Flutter 3.50.0 / Dart 3.14.0）
 - 打包好的 ZIP 解压到干净目录后，重新跑过同样的 analyze 与 test
 - 除 Flutter SDK 外**没有任何依赖**
@@ -158,6 +157,7 @@ Flutter 3.22+（实测 3.50）· Dart 3 · 无第三方包。
 ## 链接
 
 - Gumroad：https://stephencolor.gumroad.com/l/flutter-paywall-flow-kit
+- Codester：https://www.codester.com/items/77816/paywallflow-kit-for-flutter-6-paywall-templates
 - 商店主页：https://stephencolor.gumroad.com
 - 同系列：https://stephencolor.gumroad.com/l/flutter-voice-mode-kit · https://stephencolor.gumroad.com/l/flutter-streaming-markdown-kit
 - 开发手记：https://dev.to/stephencolor/four-paywall-bugs-in-flutter-two-i-designed-out-two-that-bit-me-62j
@@ -166,7 +166,7 @@ Flutter 3.22+（实测 3.50）· Dart 3 · 无第三方包。
 
 ## Flutter Production Suite 全家桶
 
-十款零依赖 Flutter 套件，合计 1,676 项测试。本仓是其中之一——[10-in-1 全家桶](https://stephencolor.gumroad.com/l/flutter-production-suite) 一次拿到全部十款，**$14.90**，逐款单买则要 $29.00。
+十款零依赖 Flutter 套件，合计 1,676 项测试。本仓是其中之一——[10-in-1 全家桶](https://stephencolor.gumroad.com/l/flutter-production-suite) 一次拿到全部十款，**$14.90**，逐款单买则要 $19.00。
 
 <p align="center">
   <a href="https://stephencolor.gumroad.com/l/flutter-production-suite">

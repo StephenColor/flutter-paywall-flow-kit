@@ -3,6 +3,45 @@
 All notable changes to `flutter_paywall_flow_kit`. The kit is sold as source;
 each release is a complete drop-in replacement for `lib/`.
 
+## 1.1.1 — 2026-12-18
+
+Two small fixes, both found by actually running v1.1 at large accessibility text
+sizes on the narrowest phone we support, plus the 1.8× case that gap left open.
+
+### The footer link no longer truncates
+
+- `PaywallLink` used `maxLines: 1` with an ellipsis. On a 320 dp screen at 2x
+  text "Restore purchases" had 260 logical pixels to live in and needed 429, so
+  a buyer who had enlarged their text read "Restore purch…". The label now
+  wraps onto as many lines as it needs and stays centred; the 44 dp tap target
+  and the full-text semantics label were already correct and are unchanged.
+  At 1x nothing moves — the label still fits on one line.
+
+### The 3x loading test actually ran at 3x
+
+- `test/widgets/loading_state_test.dart` sent `size: 320x720` but never passed
+  `textScale`, so the case named "320 dp at 3x text" ran at 1.0x. `pumpLoading`
+  now forwards `textScale`, and the case loops over 2x and 3x and asserts the
+  restore link is not clipped (`RenderParagraph.didExceedMaxLines`) at either
+  scale. With the old single-line footer the assertion fails, so it guards the
+  fix above.
+
+### The 1.8× size Android offers is now a test, not a hope
+
+- `test/a11y/large_text_test.dart` gains a case at **320 dp and 1.8× text** —
+  the largest font size Android's own Settings screen offers, and one the suite
+  never reached because it jumped from 1× straight to the 2× and 3× that
+  developers' previews use. It pins the behaviour the shell actually has above
+  its 1.45× threshold: the page becomes one scroll view, so the buy button and
+  the restore link to it sit in the same scrollable and scroll together instead
+  of the restore link being pushed below the fold on its own. The case also
+  asserts the restore label is not clipped at that size and that tapping it
+  reaches the controller.
+
+### Verified
+
+- `flutter analyze`: no issues. `flutter test`: **178 tests** pass.
+
 ## 1.1.0 — 2026-12-01
 
 Everything in this release came from real developer feedback on the v1.0 launch,

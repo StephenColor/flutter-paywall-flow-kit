@@ -15,7 +15,8 @@ restore and legal footer — with zero third-party dependencies.**
 > This repository is the product page. It contains the README and screenshots,
 > not the source. The full Flutter source is sold with a commercial licence:
 >
-> **[Gumroad — $2.90](https://stephencolor.gumroad.com/l/flutter-paywall-flow-kit)**
+> **[Gumroad — $1.90](https://stephencolor.gumroad.com/l/flutter-paywall-flow-kit)** · also on
+> [Codester — $15](https://www.codester.com/items/77816/paywallflow-kit-for-flutter-6-paywall-templates)
 
 ![Trial timeline](showcase/screen-1-trial-timeline.png)
 
@@ -101,12 +102,14 @@ while a purchase is in flight so the receipt is never ambiguous.
 
 ## Verified
 
-- **177 tests** (`flutter test`) — money formatting for zero-decimal currencies,
+- **178 tests** (`flutter test`) — money formatting for zero-decimal currencies,
   half-up rounding, savings against the monthly baseline, store prices that
   agree and disagree with `Money`, the loading → ready → failed → retry cycle,
   double taps, restore empty/success/failure, async completion after `dispose`,
-  every template in both palettes, and 320 dp / 360 dp at 2× and 3× text with no
-  overflow.
+  every template in both palettes, and 320 dp / 360 dp at 2× and 3× text — plus
+  320 dp at 1.8× text, the largest size Android's own font setting offers, where
+  the buy button and the restore link scroll together instead of the restore
+  link being pushed below the fold — with no overflow.
 - `flutter analyze`: **0 issues** on Flutter 3.50 / Dart 3.14.
 - The packaged zip was re-extracted into a clean directory and passed the same
   analyze and test run.
@@ -131,7 +134,7 @@ modifications. No resale or redistribution of the source. Full terms in
 ## The Flutter Production Suite
 
 Ten zero-dependency Flutter kits, 1,676 tests between them. This one is part of the series — the
-[10-in-1 bundle](https://stephencolor.gumroad.com/l/flutter-production-suite) is all ten for **$14.90**, against $29.00 bought one at a time.
+[10-in-1 bundle](https://stephencolor.gumroad.com/l/flutter-production-suite) is all ten for **$14.90**, against $19.00 bought one at a time.
 
 <p align="center">
   <a href="https://stephencolor.gumroad.com/l/flutter-production-suite">
