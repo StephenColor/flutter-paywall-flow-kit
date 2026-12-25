@@ -3,6 +3,29 @@
 All notable changes to `flutter_paywall_flow_kit`. The kit is sold as source;
 each release is a complete drop-in replacement for `lib/`.
 
+## 1.1.2 — 2026-12-24
+
+### The buy and secondary buttons wrap instead of truncating at large text
+
+- `PaywallButton` (default 56 dp; `height: 54` in the tier-card footer) and
+  `PaywallSecondaryButton` (52 dp) used a fixed height with a one-line label.
+  Both now use a minimum height with 12 dp vertical padding, so the button
+  grows when the label wraps onto a second line instead of clipping it.
+- Labels use `maxLines: 2` plus `TextOverflow.ellipsis` as a safety cap: normal
+  copy wraps to two lines at 1.8× and 3.0× text without truncation on a 320 dp
+  phone, and extreme store copy ellipsizes on line two rather than pushing the
+  page apart. The button's `Semantics` node still carries the full label, and
+  the visual `Text` is excluded from semantics so screen readers announce it
+  once, not twice.
+- No template read a fixed button height: the pinned footer below 1.45× text
+  and the single scroll view at 1.45× and above keep their layout, and the
+  legal footer still flows below the buttons.
+- New `test/a11y/cta_wrap_test.dart`: both buttons, the trial-timeline and
+  tier-card templates, and icon/spinner variants at 320×720 and 1.0×/1.8×/3.0×
+  text, with a `TextPainter.didExceedMaxLines` cross-check against the rendered
+  `RenderParagraph` and assertions that the semantics label stays complete.
+- `flutter analyze`: no issues. `flutter test`: **185 tests** pass (was 178).
+
 ## 1.1.1 — 2026-12-18
 
 Two small fixes, both found by actually running v1.1 at large accessibility text

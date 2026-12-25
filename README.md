@@ -102,7 +102,7 @@ while a purchase is in flight so the receipt is never ambiguous.
 
 ## Verified
 
-- **178 tests** (`flutter test`) — money formatting for zero-decimal currencies,
+- **185 tests** (`flutter test`) — money formatting for zero-decimal currencies,
   half-up rounding, savings against the monthly baseline, store prices that
   agree and disagree with `Money`, the loading → ready → failed → retry cycle,
   double taps, restore empty/success/failure, async completion after `dispose`,
@@ -121,7 +121,7 @@ while a purchase is in flight so the receipt is never ambiguous.
 
 ## Requirements
 
-Flutter 3.22+ (tested on 3.50) · Dart 3 · no third-party packages.
+Flutter 3.35+ (tested on 3.50) · Dart 3.9+ · no third-party packages.
 
 ## Licence
 
@@ -133,7 +133,7 @@ modifications. No resale or redistribution of the source. Full terms in
 
 ## The Flutter Production Suite
 
-Ten zero-dependency Flutter kits, 1,677 tests between them. This one is part of the series — the
+Ten zero-dependency Flutter kits, 1,699 tests between them. This one is part of the series — the
 [10-in-1 bundle](https://stephencolor.gumroad.com/l/flutter-production-suite) is all ten for **$14.90**, against $19.00 bought one at a time.
 
 <p align="center">
