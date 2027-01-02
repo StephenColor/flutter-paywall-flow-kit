@@ -129,6 +129,35 @@ Commercial, one licence per developer: unlimited apps, closed-source
 modifications. No resale or redistribution of the source. Full terms in
 [`LICENSE-COMMERCIAL.md`](LICENSE-COMMERCIAL.md).
 
+## Verified Tests & Fixed-Bug Log
+
+- **Test suite — 185 tests: 185 passed, 0 skipped, 0 failing.** `flutter analyze`: 0 issues (Flutter 3.50 / Dart 3.14).
+- **Real bugs found after the suite was green: 1** — text scaling · accessibility.
+- **From the bug log (quoted from the audit record):**
+
+> Fixed-height 56 / 52 dp buttons with single-line labels clipped long localized strings at 3.0× text, taking the price and the restore path with them. Fix: minHeight + padding + wrap, tested at 1.8× and 3.0×.
+
+Counts match the [2026 archive](https://stephencolor.github.io/ios-flutter-2026-archive/) snapshot: 1,731 tests and 20 real bugs across the ten Flutter kits (December 2026 audit).
+
+## Known Limitations / Out of Scope
+
+- **This repository is the showcase, not the product.** README, licence and screenshots live here; the full source (`lib/` and its 185-test suite) is the commercial package. No `.dart` files live here.
+- **Stack and requirements:** Flutter 3.35+ (tested on 3.50), Dart 3.9+; no third-party packages.
+- **Billing stays yours.** `onPurchase` and `onRestore` are async callbacks you write — StoreKit, Play Billing, RevenueCat, Paddle or a web checkout fit. No plugin, platform channel or lock-in is included; the demo runs offline with a simulated store.
+- **Products must be supplied** through `PaywallController.loading(onLoadProducts:)` or `setProducts(list)`; until they arrive, every template draws a static skeleton with no price, no saving badge and a disabled button.
+- **Derived labels yield to the store price.** `priceString` is drawn verbatim; when a regional price string disagrees with the `Money` value, the per-month equivalent and the saving badge hide rather than contradict the price on screen.
+
+## Before You Buy (FAQ)
+
+**What is in the ZIP, and can I try it before buying?**
+The Gumroad ZIP carries the full source (`lib/`), the 185-test suite, screenshots, the README, `CHANGELOG.md` and the commercial licence. Before buying, [try the clickable demo](https://stephencolor.github.io/flutter-ai-starter-kit/) — the series demo page in HTML, no install.
+
+**What licence do I get, and can I use it in client work?**
+Commercial, one licence per developer: unlimited apps, client work and closed-source modifications; no resale or redistribution of the source. Full terms: `LICENSE-COMMERCIAL.md`.
+
+**What about refunds, payment methods and the bundle?**
+30-day money-back guarantee — reply to your Gumroad receipt. Gumroad checkout accepts card payments; PayPal is not offered at checkout. Or get all ten Flutter kits for **$14.90** in the [Flutter Production Suite bundle](https://stephencolor.gumroad.com/l/flutter-production-suite?utm_source=github&utm_medium=repo&utm_campaign=flutter-paywall-flow-kit) (vs $19.00 bought one at a time).
+
 ---
 
 ## The Flutter Production Suite

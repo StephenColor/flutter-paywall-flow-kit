@@ -162,6 +162,35 @@ Flutter 3.35+（实测 3.50）· Dart 3.9+ · 无第三方包。
 - 同系列：https://stephencolor.gumroad.com/l/flutter-voice-mode-kit?utm_source=github&utm_medium=repo&utm_campaign=flutter-paywall-flow-kit · https://stephencolor.gumroad.com/l/flutter-streaming-markdown-kit?utm_source=github&utm_medium=repo&utm_campaign=flutter-paywall-flow-kit
 - 开发手记：https://dev.to/stephencolor/four-paywall-bugs-in-flutter-two-i-designed-out-two-that-bit-me-62j
 
+## 已验证测试与已修 Bug 日志
+
+- **测试套件 —— 185 项测试：通过 185、跳过 0、失败 0。** `flutter analyze`：0 问题（Flutter 3.50 / Dart 3.14）。
+- **测试全绿之后才抓出并修掉的真 Bug：1 个** —— 大字号排版 · 无障碍。
+- **Bug 日志摘录（据审计记录译出）：**
+
+> 固定高度 56 / 52 dp、单行标签的按钮在 3.0× 字号下会把较长的本地化文案裁掉，连价格和恢复购买入口一起裁没。修复：改为 minHeight + 内边距 + 换行，并在 1.8× 与 3.0× 下测试。
+
+以上数字与公开的 [2026 归档站](https://stephencolor.github.io/ios-flutter-2026-archive/) 一致：十款 Flutter 套件合计 1,731 项测试、20 个真 Bug（2026 年 12 月审计）。
+
+## 已知局限 / 不在范围内
+
+- **本仓库是展示页，不是商品本身。** 这里只有 README、授权与截图；完整源码（`lib/` 与 185 项测试）在付费压缩包里。本仓没有任何 `.dart` 文件。
+- **技术栈与要求：** Flutter 3.35+（在 3.50 上测试），Dart 3.9+；零第三方依赖。
+- **计费仍然归你。** `onPurchase` 与 `onRestore` 是你写的异步回调 —— StoreKit、Play Billing、RevenueCat、Paddle 或网页收银台都行。不含任何插件、平台通道或绑定；演示用模拟商店离线运行。
+- **商品由你提供**：通过 `PaywallController.loading(onLoadProducts:)` 或 `setProducts(list)` 传入；商品到达前，每套模板都画静态骨架屏：没有价格、没有优惠角标、按钮禁用。
+- **派生标签让位给商店价格。** `priceString` 原样显示；当区域价格字符串与 `Money` 数值对不上时，折合月价和优惠角标会自动隐藏，而不是和屏幕上的价格互相矛盾。
+
+## 购买前须知（FAQ）
+
+**压缩包里有什么？买之前能先试用吗？**
+Gumroad 压缩包里是完整源码（`lib/`）、185 项测试、截图、README、`CHANGELOG.md` 与商业授权。买前可以先[点开在线演示](https://stephencolor.github.io/flutter-ai-starter-kit/)：同系列演示页，HTML 版，无需安装。
+
+**拿到的是什么授权？能用在客户项目里吗？**
+商业授权，一位开发者一份许可：可用于不限数量的 App、客户项目与闭源修改；不得转售或再分发源码。完整条款见 `LICENSE-COMMERCIAL.md`。
+
+**退款、支付方式和全家桶怎么算？**
+30 天退款保证 —— 回复 Gumroad 收据即可退款。Gumroad 结账目前仅支持银行卡付款，结账页不提供 PayPal。也可以看 [Flutter Production Suite 全家桶](https://stephencolor.gumroad.com/l/flutter-production-suite?utm_source=github&utm_medium=repo&utm_campaign=flutter-paywall-flow-kit)：十款一起 **$14.90**（单买合计 $19.00）。
+
 ---
 
 ## Flutter Production Suite 全家桶
